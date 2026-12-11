@@ -1,17 +1,17 @@
 import streamlit as st
 from datetime import datetime
-from app import Blockchain  # Réutilise les classes du fichier app.py
+from app import Blockchain  
 
 st.set_page_config(page_title="Simulation d'une Blockchain", page_icon="🔗")
 
-# La blockchain est conservée entre les interactions grâce à session_state
+
 if "blockchain" not in st.session_state:
     st.session_state.blockchain = Blockchain()
     st.session_state.blockchain.add_block("Premier bloc de test")
 
 blockchain = st.session_state.blockchain
 
-st.title("🔗 Simulation d'une Blockchain simple")
+st.title(" Simulation d'une Blockchain simple")
 st.write("Interface Streamlit interactive pour visualiser la création "
          "et la vérification d'une blockchain.")
 
@@ -26,7 +26,7 @@ if st.button("Ajouter le bloc"):
         st.warning("Veuillez saisir des données.")
 
 # ---------- Contenu de la blockchain ----------
-st.header("📜 Contenu de la Blockchain")
+st.header(" Contenu de la Blockchain")
 for block in blockchain.chain:
     with st.expander(f"Bloc {block.index}"):
         st.write(f"**Données :** {block.data}")
@@ -35,15 +35,15 @@ for block in blockchain.chain:
         st.code(f"Hash          : {block.hash}\nPrevious Hash : {block.previous_hash}")
 
 # ---------- Vérification ----------
-st.header("🧩 Vérification de l'intégrité")
+st.header("Vérification de l'intégrité")
 if st.button("Vérifier la validité de la blockchain"):
     if blockchain.is_chain_valid():
-        st.success("✅ La blockchain est valide.")
+        st.success(" La blockchain est valide.")
     else:
-        st.error("❌ La blockchain n'est pas valide.")
+        st.error(" La blockchain n'est pas valide.")
 
 # ---------- Simulation d'attaque (bonus) ----------
-st.header("⚠️ Simuler une attaque")
+st.header(" Simuler une attaque")
 if len(blockchain.chain) > 1:
     idx = st.number_input("Index du bloc à modifier", 1, len(blockchain.chain) - 1, 1)
     if st.button("Modifier ce bloc"):
